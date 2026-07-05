@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --cream: #f7f1e3;
+  --paper: #fbf7ec;
+  --ink: #2b2320;
+  --ink-soft: #6b5f52;
+  --crimson: #a8193c;
+  --himal-blue: #003893;
+  --marigold: #f0a93b;
+  --prayer-green: #2e7d5b;
+  --line: #d9cdb4;
+  --shadow: 0 6px 20px rgba(43, 35, 32, 0.12);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+h1, h2, h3, .display {
+  font-family: "Yatra One", "Poppins", cursive;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a { color: inherit; }
+
+/* ---------- prayer-flag bunting (signature element) ---------- */
+.bunting {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  height: 26px;
+  line-height: 0;
+}
+.bunting span {
+  flex: 1 0 22px;
+  width: 22px;
+  height: 26px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  margin-right: 3px;
+}
+.bunting span:nth-child(5n+1) { background: var(--himal-blue); }
+.bunting span:nth-child(5n+2) { background: #fff; border: 1px solid var(--line); }
+.bunting span:nth-child(5n+3) { background: var(--crimson); }
+.bunting span:nth-child(5n+4) { background: var(--prayer-green); }
+.bunting span:nth-child(5n+5) { background: var(--marigold); }
+
+/* ---------- layout shells ---------- */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.center-shell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary { background: var(--crimson); color: #fff; }
+.btn-primary:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(168,25,60,0.35); }
+.btn-secondary { background: var(--himal-blue); color: #fff; }
+.btn-secondary:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(0,56,147,0.35); }
+.btn-gold { background: var(--marigold); color: var(--ink); }
+.btn-gold:hover:not(:disabled) { box-shadow: 0 4px 14px rgba(240,169,59,0.4); }
+.btn-outline { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-ghost { background: transparent; color: var(--ink-soft); text-decoration: underline; padding: 6px 8px; }
+
+input[type="text"] {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  width: 100%;
+}
+input[type="text"]:focus {
+  outline: 2px solid var(--marigold);
+  outline-offset: 1px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
